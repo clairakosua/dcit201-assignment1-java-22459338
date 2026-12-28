@@ -3,13 +3,14 @@
 // Question: 1
 
 
-public class MomoWalet{
-  private String OwnerName;
-  private final String PhoneNumber;
+public class MomoWallet{
+  private String ownerName;
+  private final String phoneNumber;
   private String pin;
   private double balance;
   private double withdrawnToday;
   private int transactionCount;
+  public static final double DAILY_LIMIT = 5000.0;
 
   public MoMoWallet(String ownerName, String phoneNumber, String pin) {
     if (!isValidPhone(phoneNumber)) {
