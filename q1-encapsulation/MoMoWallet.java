@@ -13,3 +13,18 @@ public class MoMoWallet {
     private int transactionCount;
 }
 
+public MoMoWallet(String ownerName, String phoneNumber, String pin) {
+        if (!isValidPhone(phoneNumber)) {
+            throw new IllegalArgumentException("Invalid phone number. Must be 10 digits starting with 0.");
+        }
+        if (!isValidPin(pin)) {
+            throw new IllegalArgumentException("Invalid PIN. Must be 4 digits.");
+        }
+
+        this.ownerName = ownerName;
+        this.phoneNumber = phoneNumber;
+        this.pin = pin;
+        this.balance = 0.0;
+        this.withdrawnToday = 0.0;
+        this.transactionCount = 0;
+    }
